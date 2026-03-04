@@ -42,8 +42,8 @@ P: world
 			if err != nil {
 				t.Errorf("unexpected error: %v", err)
 			}
-			if written != len(c.output) {
-				t.Errorf("expected written length %v, got %v", len(c.output), written)
+			if written != len(c.input) {
+				t.Errorf("expected written length %v, got %v", len(c.input), written)
 			}
 			got := buf.String()
 			if got != c.output {
@@ -105,8 +105,8 @@ func TestErrorPrefixWrite(t *testing.T) {
 func TestErrorDataWrite(t *testing.T) {
 	pw := New(&errorWriter{failOn: 1}, prefix)
 	written, err := pw.Write([]byte("hello\nworld\n"))
-	if written != len(prefix) {
-		t.Errorf("expected %d bytes written, got %d", len(prefix), written)
+	if written != 0 {
+		t.Errorf("expected 0 bytes written, got %d", written)
 	}
 	if err == nil {
 		t.Errorf("expected error, got nil")

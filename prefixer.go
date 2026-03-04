@@ -23,9 +23,7 @@ func (pw *Writer) Write(p []byte) (int, error) {
 	written := 0
 	for len(p) > 0 {
 		if pw.needPrefix {
-			nn, err := pw.Writer.Write(pw.prefix)
-			written += nn
-			if err != nil {
+			if _, err := pw.Writer.Write(pw.prefix); err != nil {
 				return written, err
 			}
 			pw.needPrefix = false
